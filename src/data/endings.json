@@ -1,0 +1,27 @@
+{
+  "true_ending": {
+    "title": "True Ending",
+    "condition": "Furkan is sacrificed, and everyone else escapes.",
+    "description": "Furkan gives his life so the rest of the group can escape the dungeon."
+  },
+  "happy_ending": {
+    "title": "Happy Ending",
+    "condition": "Everyone escapes.",
+    "description": "The whole group makes it out of the dungeon together."
+  },
+  "mid_ending": {
+    "title": "Mid Ending",
+    "condition": "You and exactly one other person escape.",
+    "description": "You escape the dungeon with one other survivor."
+  },
+  "neutral_ending": {
+    "title": "Neutral Ending",
+    "condition": "You are the only person who escapes.",
+    "description": "You make it out of the dungeon, but everyone else is left behind."
+  },
+  "game_over": {
+    "title": "Game Over",
+    "condition": "You do not escape the dungeon.",
+    "description": "Your journey ends in the dungeon."
+  }
+}
