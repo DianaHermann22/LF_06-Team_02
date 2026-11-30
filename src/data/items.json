@@ -1,0 +1,58 @@
+{
+  "healing_potion": {
+    "name": "Healing Potion",
+    "category": "consumable",
+    "rarity": "common",
+    "description": "A small red vial that smells strongly of cherries.",
+    "effect": "Can be consumed to recover some health."
+  },
+  "smoke_bomb": {
+    "name": "Smoke Bomb",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "description": "A fragile clay orb filled with dark powder.",
+    "effect": "Can be thrown to create a cloud of smoke and cover an escape."
+  },
+  "rusty_dagger": {
+    "name": "Rusty Dagger",
+    "category": "weapon",
+    "rarity": "common",
+    "description": "An old blade with a loose handle and a surprisingly sharp point.",
+    "effect": "A basic weapon for close-quarters combat."
+  },
+  "cracked_lantern": {
+    "name": "Cracked Lantern",
+    "category": "tool",
+    "rarity": "common",
+    "description": "A battered lantern whose flame flickers whenever danger is near.",
+    "effect": "Provides light in dark passages."
+  },
+  "old_dungeon_map": {
+    "name": "Old Dungeon Map",
+    "category": "tool",
+    "rarity": "uncommon",
+    "description": "A hand-drawn map with several rooms crossed out and one route circled.",
+    "effect": "May help you choose the right path."
+  },
+  "trapmakers_wire": {
+    "name": "Trapmaker's Wire",
+    "category": "tool",
+    "rarity": "uncommon",
+    "description": "A coil of fine wire with a small hooked pick tucked inside.",
+    "effect": "Can be used when attempting to disarm a trap."
+  },
+  "maxs_dizzying_brew": {
+    "name": "Max's Dizzying Brew",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "description": "A bubbling purple potion that smells of mint and burnt sugar.",
+    "effect": "May grant a temporary boost, but can also make the drinker dizzy."
+  },
+  "furkans_lockpick": {
+    "name": "Furkan's Lockpick",
+    "category": "tool",
+    "rarity": "rare",
+    "description": "A carefully maintained lockpick with a small notch in its handle.",
+    "effect": "Can help open locked doors and chests."
+  }
+}
