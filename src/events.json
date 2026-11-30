@@ -1,0 +1,74 @@
+{
+  "monster_attack": {
+    "title": "Monster Attack",
+    "description": "A monster lunges at you from the shadows!",
+    "choices": [
+      {
+        "text": "Fight the monster",
+        "outcome": "Start combat with the monster."
+      },
+      {
+        "text": "Try to escape",
+        "outcome": "Attempt to flee the encounter."
+      },
+      {
+        "text": "Brace yourself",
+        "outcome": "Prepare to defend yourself as combat begins."
+      }
+    ]
+  },
+  "max_potion": {
+    "title": "Max's Potion",
+    "description": "Max holds out a brightly colored potion. \"It might help... though it could make you dizzy.\"",
+    "choices": [
+      {
+        "text": "Drink the potion",
+        "outcome": "Drink the potion; there is a chance you will become dizzy."
+      },
+      {
+        "text": "Politely refuse",
+        "outcome": "Keep the potion unused and continue on your way."
+      }
+    ]
+  },
+  "choose_the_path": {
+    "title": "The Fork in the Path",
+    "description": "Two doors stand before you. One leads onward; the other is a deadly trap.",
+    "choices": [
+      {
+        "text": "Take the lantern-lit door",
+        "outcome": "You've chosen the correct path and proceed to the next level."
+      },
+      {
+        "text": "Take the cracked stone door",
+        "outcome": "You've chosen the wrong path and die."
+      },
+      {
+        "text": "Take the magically glowing door",
+        "outcome": "You've chosen the wrong path and die."
+      }
+    ]
+  },
+  "treasure_chest": {
+    "title": "A Chest in the Dungeon",
+    "description": "You discover a chest. It might hold treasure, a trap, or something far more dangerous.",
+    "choices": [
+      {
+        "text": "Open the ordinary chest",
+        "outcome": "Find three items inside without any trouble."
+      },
+      {
+        "text": "Try to disarm the booby-trapped chest",
+        "outcome": {
+          "type": "chance",
+          "success": "Disarm the trap and open the chest safely.",
+          "failure": "The trap goes off."
+        }
+      },
+      {
+        "text": "Open the suspicious chest",
+        "outcome": "The chest is a mimic and immediately attacks; start combat."
+      }
+    ]
+  }
+}
