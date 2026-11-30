@@ -1,5 +1,14 @@
 # LF_06-Team_02 - Terminal RPG
 
+```bash
+python .\src\test_dodge_mini_game.py
+```
+
+
+
+
+
+
 ## Tech
 
 - just in Terminal
