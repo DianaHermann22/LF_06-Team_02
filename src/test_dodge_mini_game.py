@@ -3,106 +3,206 @@ import curses
 import random
 import time
 
-WIDTH = 16
-HEIGHT = 5
+# ==========================================
+# CONFIGURATION
+# ==========================================
+
+ROOM_WIDTH = 30
+ROOM_HEIGHT = 12
+
+PLAYER_START_X = ROOM_WIDTH // 2
+PLAYER_START_Y = ROOM_HEIGHT // 2
 
 PLAYER = "o"
 ATTACK = "<"
 
-def draw(stdscr, player_y, attacks, shield=None, message=""):
+BORDER_HORIZONTAL = "#"
+BORDER_VERTICAL = "|"
+
+ATTACK_SPAWN_CHANCE = 0.08
+GAME_SPEED = 0.08
+
+STARTING_HEALTH = 3
+
+# ==========================================
+# DRAWING
+# ==========================================
+
+def draw(stdscr, player_x, player_y, attacks, health):
     stdscr.clear()
 
-    # Top border
-    stdscr.addstr(0, 0, "█" * WIDTH)
+    max_y, max_x = stdscr.getmaxyx()
 
-    # Playfield
-    for y in range(1, HEIGHT - 1):
-        row = [" "] * (WIDTH - 4)
+    # Check terminal dimensions
+    required_width = ROOM_WIDTH + 2
+    required_height = ROOM_HEIGHT + 5
+
+    if max_x < required_width or max_y < required_height:
+        stdscr.addstr(0, 0, "Terminal too small!")
+        stdscr.addstr(1, 0, f"Required: {required_width}x{required_height}")
+        stdscr.addstr(2, 0, f"Current: {max_x}x{max_y}")
+        stdscr.refresh()
+        return False
+
+    # Top border
+    stdscr.addstr(
+        0, 0,
+        BORDER_HORIZONTAL * (ROOM_WIDTH + 2)
+    )
+
+    # Room
+    for y in range(ROOM_HEIGHT):
+
+        row = [" "] * ROOM_WIDTH
 
         # Player
         if y == player_y:
-            row[2] = PLAYER
-
-            if shield:
-                row[3] = shield
+            row[player_x] = PLAYER
 
         # Attacks
-        for attack_y, attack_x in attacks:
-            if attack_y == y and 0 <= attack_x < len(row):
+        for attack_x, attack_y in attacks:
+            if attack_y == y and 0 <= attack_x < ROOM_WIDTH:
                 row[attack_x] = ATTACK
 
-        stdscr.addstr(y, 0, "██")
-        stdscr.addstr(y, 2, "".join(row))
-        stdscr.addstr(y, WIDTH - 2, "██")
+        stdscr.addstr(y + 1, 0, BORDER_VERTICAL)
+        stdscr.addstr(y + 1, 1, "".join(row))
+        stdscr.addstr(y + 1, ROOM_WIDTH + 1, BORDER_VERTICAL)
 
-    stdscr.addstr(HEIGHT - 1, 0, "█" * WIDTH)
-    stdscr.addstr(HEIGHT + 1, 0, message)
+    # Bottom border
+    stdscr.addstr(
+        ROOM_HEIGHT + 1,
+        0,
+        BORDER_HORIZONTAL * (ROOM_WIDTH + 2)
+    )
+
+    # Status
+    stdscr.addstr(
+        ROOM_HEIGHT + 3,
+        0,
+        f"HP: {health} | Arrows: Move | Q: Quit"
+    )
+
     stdscr.refresh()
+    return True
 
+
+# ==========================================
+# GAME LOGIC
+# ==========================================
 
 def game(stdscr):
+
     curses.curs_set(0)
     stdscr.nodelay(True)
     stdscr.keypad(True)
 
-    player_y = 2
+    player_x = PLAYER_START_X
+    player_y = PLAYER_START_Y
+
     attacks = []
-    shield = None
-    health = 3
+    health = STARTING_HEALTH
 
     while health > 0:
+
         key = stdscr.getch()
 
-        # Movement
+        # ----------------------------------
+        # Player movement
+        # ----------------------------------
+
         if key == curses.KEY_UP:
-            player_y = max(1, player_y - 1)
+            player_y -= 1
+
         elif key == curses.KEY_DOWN:
-            player_y = min(HEIGHT - 2, player_y + 1)
+            player_y += 1
 
-        # Shield directions
-        if key == ord("a"):
-            shield = "﹝"
-        elif key == ord("d"):
-            shield = "﹞"
-        elif key == ord("w"):
-            shield = "︹"
-        elif key == ord("s"):
-            shield = "︺"
+        elif key == curses.KEY_LEFT:
+            player_x -= 1
 
+        elif key == curses.KEY_RIGHT:
+            player_x += 1
+
+        elif key in (ord("q"), ord("Q")):
+            break
+
+        # Keep player inside room
+        player_x = max(0, min(ROOM_WIDTH - 1, player_x))
+        player_y = max(0, min(ROOM_HEIGHT - 1, player_y))
+
+        # ----------------------------------
         # Spawn attacks
-        if random.random() < 0.08:
+        # ----------------------------------
+
+        if random.random() < ATTACK_SPAWN_CHANCE:
+
+            attack_y = random.randint(0, ROOM_HEIGHT - 1)
+
             attacks.append([
-                random.randint(1, HEIGHT - 2),
-                WIDTH - 5
+                ROOM_WIDTH - 1,
+                attack_y
             ])
 
+        # ----------------------------------
         # Move attacks
-        for attack in attacks:
-            attack[1] -= 1
+        # ----------------------------------
 
-        # Collision
+        for attack in attacks:
+            attack[0] -= 1
+
+        # ----------------------------------
+        # Collision detection
+        # ----------------------------------
+
         for attack in attacks[:]:
-            if attack[1] <= 4:
-                if attack[0] == player_y:
-                    health -= 1
+
+            attack_x, attack_y = attack
+
+            if attack_x == player_x and attack_y == player_y:
+
+                health -= 1
                 attacks.remove(attack)
 
-        draw(
+            elif attack_x < 0:
+                attacks.remove(attack)
+
+        # ----------------------------------
+        # Draw
+        # ----------------------------------
+
+        if not draw(
             stdscr,
+            player_x,
             player_y,
             attacks,
-            shield,
-            f"HP: {health} | Arrows: Dodge | WASD: Shield"
-        )
+            health
+        ):
+            time.sleep(0.1)
+            continue
 
-        shield = None
-        time.sleep(0.08)
+        time.sleep(GAME_SPEED)
+
+    # ======================================
+    # GAME OVER
+    # ======================================
 
     stdscr.nodelay(False)
     stdscr.clear()
-    stdscr.addstr(0, 0, "YOU LOST!")
+
+    if health <= 0:
+        message = "YOU LOST!"
+    else:
+        message = "GAME EXITED!"
+
+    stdscr.addstr(0, 0, message)
+    stdscr.addstr(2, 0, "Press any key to exit...")
+    stdscr.refresh()
+
     stdscr.getch()
 
 
-curses.wrapper(game)
+# ==========================================
+# MAIN
+# ==========================================
 
+if __name__ == "__main__":
+    curses.wrapper(game)
