@@ -27,13 +27,20 @@ def ask_choice(node, input_fn, output_fn):
         output_fn("Invalid choice.")
 
 
-def run_dialogue(npc_id, conversation_id, input_fn=input, output_fn=print):
+def run_dialogue(
+    npc_id,
+    conversation_id,
+    input_fn=input,
+    output_fn=print,
+    show_fn=show_node,
+    ask_fn=ask_choice,
+):
     dialogue = load_dialogues()[npc_id][conversation_id]
     node = get_node(dialogue, dialogue["start"])
 
     while True:
-        show_node(node, output_fn)
+        show_fn(node, output_fn)
         if not node["choices"]:
             break
-        choice = ask_choice(node, input_fn, output_fn)
+        choice = ask_fn(node, input_fn, output_fn)
         node = get_node(dialogue, choice["next"])
