@@ -1,11 +1,10 @@
 import pytest
 
-import keys
-import ui
-from npc import NPC, create_team
-from player import Player
+from src.gameplay import dialogue_manager
+from src.gameplay.npc import NPC, create_team
+from src.gameplay.player import Player
+from src.ui import keys, ui
 from test_dialogue_manager import TEST_DIALOGUES
-import dialogue_manager
 import json
 
 

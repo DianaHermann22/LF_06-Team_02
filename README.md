@@ -4,7 +4,12 @@
 python .\src\test_dodge_mini_game.py
 ```
 
-
+```bash
+cd ./src/tests
+pytest test_dialogue_manager.py
+pytest test_keys.py
+pytest test_ui.py
+```
 
 
 

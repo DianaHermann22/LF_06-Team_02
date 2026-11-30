@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-DIALOGUES_FILE = Path(__file__).parent / "dialogues.json"
+DIALOGUES_FILE = Path(__file__).parent.parent / "data" / "dialogues.json"
 
 
 def load_dialogues():

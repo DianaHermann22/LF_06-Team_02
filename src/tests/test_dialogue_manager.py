@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-import dialogue_manager
+from src.gameplay import dialogue_manager
 
 TEST_DIALOGUES = {
     "max": {

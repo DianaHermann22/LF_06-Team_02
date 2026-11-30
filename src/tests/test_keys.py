@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-import keys
+from src.ui import keys
 
 termios = pytest.importorskip("termios")
 

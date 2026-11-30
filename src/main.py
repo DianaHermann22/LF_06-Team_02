@@ -1,5 +1,4 @@
-from src.ui.ui import keys
-from src.ui import ui
+from src.ui import keys, ui
 from src.gameplay.npc import create_team
 from src.gameplay.player import Player
 
