@@ -5,8 +5,8 @@ class Player:
 
 '''
 hunger & Stamina is 1 Bar
-◼◼◼◼◼◼◼  |◼◼◼     |◻  |
- Stamina    |belly         |
-            |filled |empty | 
+◼◼◼◼◼◼◼  | ◼◼◼    |   ◻   |
+ Stamina    | belly            |
+            | filled  |  empty | 
 '''
 
