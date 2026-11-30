@@ -30,7 +30,7 @@ def test_render_status_shows_player_values():
     text = "\n".join(ui.render_status(Player("Max", 50, 3, 120)))
     assert "Max" in text
     assert "HP" in text and "50/100" in text
-    assert "Lvl 3" in text and "EXP 120" in text
+    assert "Lvl 3" in text and "EXP" in text and "120/300" in text
 
 
 def test_show_menu_returns_chosen_text():
@@ -181,3 +181,10 @@ def test_stack_widens_narrower_box_to_match():
     assert len({len(line) for line in stacked}) == 1
     assert stacked[1].startswith("██ a") and stacked[1].endswith(" ██")
     assert stacked.count(stacked[0]) == 3
+
+
+def test_exp_bar_fills_proportionally_to_level_requirement():
+    low = "\n".join(ui.render_status(Player("A", 10, 1, 50)))
+    high = "\n".join(ui.render_status(Player("A", 10, 3, 50)))
+    assert "■■■■■□□□□□ 50/100" in low
+    assert "■■□□□□□□□□ 50/300" in high
