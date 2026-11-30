@@ -3,18 +3,13 @@
 ## Tech
 
 - just in Terminal
-- python?
-- backend & tests first 
+- Python
+- backend & tests first, GUI is optional
 
 ## Story
 
-- Character driven dungeon diving
-- different classes?
-- rogue like dungeon diver
+- Character driven dungeon diving, rouge like
+- different classes - optional
 
 - many random encounters / events
-- 
-- 
-
 - we (the group) are npcs
-- 
