@@ -1,0 +1,27 @@
+{
+  "max": {
+    "first_meeting": {
+      "start": "greeting",
+      "nodes": {
+        "greeting": {
+          "speaker": "Max",
+          "text": "We have to hurry.",
+          "choices": [
+            {"text": "ok", "next": "ok"},
+            {"text": "nuh uh", "next": "no"}
+          ]
+        },
+        "ok": {
+          "speaker": "Max",
+          "text": "Very good. Let's go.",
+          "choices": []
+        },
+        "no": {
+          "speaker": "Max",
+          "text": "You should kill yourself NOW. *kills you*",
+          "choices": []
+        }
+      }
+    }
+  }
+}
