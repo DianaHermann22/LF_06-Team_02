@@ -4,7 +4,7 @@
     "description": "Max holds out a brightly colored potion. \"It might help... though it could make you dizzy.\"",
     "choices": [
       {
-        "text": "Drink the potion",
+        "text": "Take the potion",
         "outcome": "Take Max's potion and add it to your inventory.",
         "effect": {
           "type": "drink_brew",
