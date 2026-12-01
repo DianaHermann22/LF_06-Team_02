@@ -5,15 +5,34 @@
     "choices": [
       {
         "text": "Fight the monster",
-        "outcome": "Start combat with the monster."
+        "outcome": "You fight back, but the monster lands a hit.",
+        "effect": {
+          "type": "damage",
+          "amount": 4,
+          "exp": 35,
+          "message": "You fight back, take a hit, and gain 35 EXP."
+        }
       },
       {
         "text": "Try to escape",
-        "outcome": "Attempt to flee the encounter."
+        "outcome": "Try to dodge the monster's attack.",
+        "effect": {
+          "type": "chance_damage",
+          "amount": 3,
+          "avoid_chance": 0.55,
+          "success": "You dodge the attack and escape unharmed.",
+          "failure": "The monster catches you as you flee."
+        }
       },
       {
         "text": "Brace yourself",
-        "outcome": "Prepare to defend yourself as combat begins."
+        "outcome": "Brace for impact and hold your ground.",
+        "effect": {
+          "type": "damage",
+          "amount": 1,
+          "exp": 15,
+          "message": "You brace yourself, take a glancing blow, and gain 15 EXP."
+        }
       }
     ]
   },
@@ -23,11 +42,20 @@
     "choices": [
       {
         "text": "Drink the potion",
-        "outcome": "Drink the potion; there is a chance you will become dizzy."
+        "outcome": "Take Max's potion and add it to your inventory.",
+        "effect": {
+          "type": "drink_brew",
+          "item": "maxs_dizzying_brew",
+          "message": "You add Max's Dizzying Brew to your inventory."
+        }
       },
       {
         "text": "Politely refuse",
-        "outcome": "Keep the potion unused and continue on your way."
+        "outcome": "Leave the potion with Max and continue.",
+        "effect": {
+          "type": "continue",
+          "message": "You leave the potion with Max."
+        }
       }
     ]
   },
@@ -37,15 +65,46 @@
     "choices": [
       {
         "text": "Take the lantern-lit door",
-        "outcome": "You've chosen the correct path and proceed to the next level."
+        "outcome": "Escape through the lantern-lit door.",
+        "effect": {
+          "type": "escape",
+          "message": "You find the way out and escape the dungeon."
+        }
       },
       {
         "text": "Take the cracked stone door",
-        "outcome": "You've chosen the wrong path and die."
+        "outcome": "This door leads into a deadly trap.",
+        "effect": {
+          "type": "wrong_path",
+          "failure": "The door is trapped. Your journey ends here.",
+          "map_success": "Your map warns you away from the trap. You retreat safely."
+        }
       },
       {
         "text": "Take the magically glowing door",
-        "outcome": "You've chosen the wrong path and die."
+        "outcome": "This door leads into a deadly trap.",
+        "effect": {
+          "type": "wrong_path",
+          "failure": "The door is trapped. Your journey ends here.",
+          "map_success": "Your map warns you away from the trap. You retreat safely."
+        }
+      },
+      {
+        "text": "Ask Furkan to hold the passage",
+        "outcome": "Furkan sacrifices himself so everyone else can escape.",
+        "requires_furkan": true,
+        "effect": {
+          "type": "sacrifice_escape",
+          "message": "Furkan holds the passage while everyone else escapes."
+        }
+      },
+      {
+        "text": "Go back and keep exploring",
+        "outcome": "Leave the doors for now.",
+        "effect": {
+          "type": "continue",
+          "message": "You decide to explore a little longer."
+        }
       }
     ]
   },
@@ -55,19 +114,34 @@
     "choices": [
       {
         "text": "Open the ordinary chest",
-        "outcome": "Find three items inside without any trouble."
+        "outcome": "Find three items inside without any trouble.",
+        "effect": {
+          "type": "loot",
+          "count": 3
+        }
       },
       {
         "text": "Try to disarm the booby-trapped chest",
-        "outcome": {
-          "type": "chance",
-          "success": "Disarm the trap and open the chest safely.",
-          "failure": "The trap goes off."
+        "outcome": "Try to disarm the trap; tools improve your chances.",
+        "effect": {
+          "type": "disarm",
+          "tools": ["trapmaker_wire_ready", "lockpick_ready"],
+          "success_chance": 0.55,
+          "damage": 4,
+          "reward": "old_dungeon_map",
+          "success": "You disarm the trap and find an old dungeon map.",
+          "failure": "The trap goes off and hurts you."
         }
       },
       {
         "text": "Open the suspicious chest",
-        "outcome": "The chest is a mimic and immediately attacks; start combat."
+        "outcome": "The chest is a mimic and immediately attacks.",
+        "effect": {
+          "type": "mimic",
+          "player_damage": 3,
+          "ally_damage": 8,
+          "message": "The mimic attacks you and one of your companions."
+        }
       }
     ]
   }

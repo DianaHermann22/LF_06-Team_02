@@ -18,10 +18,16 @@
         },
         "no": {
           "speaker": "Max",
-          "text": "You should kill yourself NOW. *kills you*",
+          "text": "That is not a good idea. Let's find another way.",
           "choices": []
         }
       }
     }
-  }
+  },
+  "random_dialogues": [
+    {"speaker": "Max", "text": "Keep your eyes open. Something is moving ahead."},
+    {"speaker": "Luca", "text": "Stay close. I can help if anyone gets hurt."},
+    {"speaker": "Diana", "text": "I will take the front. Let me know if you spot a trap."},
+    {"speaker": "Furkan", "text": "I found a shortcut. Probably. It looked safer a minute ago."}
+  ]
 }

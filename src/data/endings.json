@@ -14,6 +14,11 @@
     "condition": "You and exactly one other person escape.",
     "description": "You escape the dungeon with one other survivor."
   },
+  "bittersweet_ending": {
+    "title": "Bittersweet Ending",
+    "condition": "You escape with some, but not all, of your companions.",
+    "description": "You escape together with the companions who survived the dungeon."
+  },
   "neutral_ending": {
     "title": "Neutral Ending",
     "condition": "You are the only person who escapes.",
