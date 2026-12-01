@@ -5,29 +5,121 @@
       "nodes": {
         "greeting": {
           "speaker": "Max",
-          "text": "We have to hurry.",
+          "text": "Hic! ...I have definitely sobered up enough for this dungeon.",
           "choices": [
-            {"text": "ok", "next": "ok"},
-            {"text": "nuh uh", "next": "no"}
+            {"text": "Trust the wizard.", "next": "brew"},
+            {"text": "Ask for a genuine plan.", "next": "plan"}
           ]
         },
-        "ok": {
+        "brew": {
           "speaker": "Max",
-          "text": "Very good. Let's go.",
+          "text": "Excellent. Now, would anyone like my experimental purple brew? It has at least three ingredients.",
+          "choices": []
+        },
+        "plan": {
+          "speaker": "Max",
+          "text": "The plan is simple: walk forward, look magical, and blame the map if it goes badly.",
+          "choices": []
+        }
+      }
+    },
+    "brew_tip": {
+      "start": "tip",
+      "nodes": {
+        "tip": {
+          "speaker": "Max",
+          "text": "One sip of this is courage. Two sips is a memory problem. I am not sure where the bottle ends.",
+          "choices": []
+        }
+      }
+    }
+  },
+  "luca": {
+    "apprentice_help": {
+      "start": "offer",
+      "nodes": {
+        "offer": {
+          "speaker": "Luca",
+          "text": "I am still learning, but I can try my healing prayer.",
+          "choices": [
+            {"text": "Ask Luca to heal you.", "next": "heal"},
+            {"text": "Say you can manage.", "next": "manage"}
+          ]
+        },
+        "heal": {
+          "speaker": "Luca",
+          "text": "Saints guide my hands...",
+          "effect": {"type": "heal", "amount": 1},
+          "choices": []
+        },
+        "manage": {
+          "speaker": "Luca",
+          "text": "Of course. I will keep the prayer ready if things get worse.",
+          "choices": []
+        }
+      }
+    }
+  },
+  "diana": {
+    "short_answers": {
+      "start": "question",
+      "nodes": {
+        "question": {
+          "speaker": "Diana",
+          "text": "Yes.",
+          "choices": [
+            {"text": "Proceed?", "next": "yes"},
+            {"text": "Turn back?", "next": "no"}
+          ]
+        },
+        "yes": {
+          "speaker": "Diana",
+          "text": "Yes.",
           "choices": []
         },
         "no": {
-          "speaker": "Max",
-          "text": "That is not a good idea. Let's find another way.",
+          "speaker": "Diana",
+          "text": "No.",
+          "choices": []
+        }
+      }
+    }
+  },
+  "furkan": {
+    "uncertain_deal": {
+      "start": "offer",
+      "nodes": {
+        "offer": {
+          "speaker": "Furkan",
+          "text": "I know a shortcut. It may cost a little, and I am not talking about gold.",
+          "choices": [
+            {"text": "Take the shortcut.", "next": "shortcut"},
+            {"text": "Keep to the main path.", "next": "safe"}
+          ]
+        },
+        "shortcut": {
+          "speaker": "Furkan",
+          "text": "This way. Try to keep an eye on your pockets.",
+          "effect": {"type": "steal", "chance": 0.25},
+          "choices": []
+        },
+        "safe": {
+          "speaker": "Furkan",
+          "text": "Fine. I promise I was not about to take anything anyway.",
+          "effect": {"type": "steal", "chance": 0.25},
           "choices": []
         }
       }
     }
   },
   "random_dialogues": [
-    {"speaker": "Max", "text": "Keep your eyes open. Something is moving ahead."},
-    {"speaker": "Luca", "text": "Stay close. I can help if anyone gets hurt."},
-    {"speaker": "Diana", "text": "I will take the front. Let me know if you spot a trap."},
-    {"speaker": "Furkan", "text": "I found a shortcut. Probably. It looked safer a minute ago."}
+    {"speaker": "Max", "text": "Keep your eyes open. Something is moving ahead. Or is that the bottle?"},
+    {"speaker": "Max", "text": "This spell is mostly confidence and one unfortunate drink."},
+    {"speaker": "Luca", "text": "Stay close. I am an apprentice, but I can heal 1 HP."},
+    {"speaker": "Luca", "text": "My prayer is small, but it is sincere."},
+    {"speaker": "Diana", "text": "Yes."},
+    {"speaker": "Diana", "text": "No."},
+    {"speaker": "Furkan", "text": "I found a shortcut. Probably. It looked safer a minute ago."},
+    {"speaker": "Furkan", "text": "Everything is exactly where you left it. Probably."}
   ]
 }

@@ -1,41 +1,4 @@
 {
-  "monster_attack": {
-    "title": "Monster Attack",
-    "description": "A monster lunges at you from the shadows!",
-    "choices": [
-      {
-        "text": "Fight the monster",
-        "outcome": "You fight back, but the monster lands a hit.",
-        "effect": {
-          "type": "damage",
-          "amount": 4,
-          "exp": 35,
-          "message": "You fight back, take a hit, and gain 35 EXP."
-        }
-      },
-      {
-        "text": "Try to escape",
-        "outcome": "Try to dodge the monster's attack.",
-        "effect": {
-          "type": "chance_damage",
-          "amount": 3,
-          "avoid_chance": 0.55,
-          "success": "You dodge the attack and escape unharmed.",
-          "failure": "The monster catches you as you flee."
-        }
-      },
-      {
-        "text": "Brace yourself",
-        "outcome": "Brace for impact and hold your ground.",
-        "effect": {
-          "type": "damage",
-          "amount": 1,
-          "exp": 15,
-          "message": "You brace yourself, take a glancing blow, and gain 15 EXP."
-        }
-      }
-    ]
-  },
   "max_potion": {
     "title": "Max's Potion",
     "description": "Max holds out a brightly colored potion. \"It might help... though it could make you dizzy.\"",
