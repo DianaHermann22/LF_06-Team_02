@@ -1,0 +1,34 @@
+{
+  "parts": [
+    {
+      "text": "A young party set out to conquer the dungeon beneath the old town: Max the Mage, Luca the Cleric, Diana the Warrior and Furkan the Thief."
+    },
+    {
+      "text": "They were new to the game, but bold. They fought their way down floor after floor, sure that nothing could stop them."
+    },
+    {
+      "text": "Deep inside, everything went wrong. The party got stuck, and every one of them was badly injured."
+    },
+    {
+      "text": "Alone, they cannot save themselves. Their teamwork has reached its limit, and no one in the party is strong enough to carry the others out."
+    },
+    {
+      "speaker": "Guild Master",
+      "text": "{name}, you are the most elite adventurer we have. Go down there, find them and bring every last one of them back to the surface."
+    },
+    {
+      "speaker": "Guild Master",
+      "text": "Their lives depend on you. Good luck."
+    },
+    {
+      "text": "After a gruesome journey into the dungeon, you finally have reached the party."
+    },
+    {
+      "text": "They notice you and start yapping."
+    },
+    {
+      "speaker": "Diana the Warrior",
+      "text": "yap yap yap yap?"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import contextlib
 import sys
+import textwrap
 
-from src.gameplay import dialogue_manager
+from src.gameplay import dialogue_manager, introduction
 from src.ui import keys
 
 FILLED = "■"
@@ -215,6 +216,28 @@ def ask_name(input_fn=input, output_fn=print, default=DEFAULT_NAME):
 def wait_for_enter(input_fn=input, output_fn=print):
     output_fn("[Press Enter to continue]")
     input_fn("")
+
+
+INTRO_TEXT_WIDTH = 50
+
+
+def render_intro_part(part, number, total):
+    lines = []
+    if part.get("speaker"):
+        lines += [part["speaker"], ""]
+    lines += textwrap.wrap(part["text"], INTRO_TEXT_WIDTH)
+    lines += ["", f"{number}/{total}"]
+    return render_box(lines, width=INTRO_TEXT_WIDTH + 6)
+
+
+def run_introduction(name, input_fn=input, output_fn=print):
+    """Play every intro part in its own screen; Enter moves to the next one."""
+    parts = [introduction.personalize(p, name) for p in introduction.load_introduction()]
+    for number, part in enumerate(parts, start=1):
+        clear_screen(output_fn)
+        for line in render_intro_part(part, number, len(parts)):
+            output_fn(line)
+        wait_for_enter(input_fn, output_fn)
 
 
 def run_dialogue(

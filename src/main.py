@@ -9,6 +9,7 @@ def main():
         print("in output console' in the run configuration). Type numbers instead.")
         input("[Press Enter to continue]")
     player = Player(ui.ask_name(), 20, 1, 0)
+    ui.run_introduction(player.name)
     team = create_team()
     while True:
         action = ui.show_menu(
