@@ -27,9 +27,9 @@ def test_render_box_lines_have_equal_width():
 
 
 def test_render_status_shows_player_values():
-    text = "\n".join(ui.render_status(Player("Max", 50, 3, 120)))
+    text = "\n".join(ui.render_status(Player("Max", 25, 3, 120)))
     assert "Max" in text
-    assert "HP" in text and "50/100" in text
+    assert "HP" in text and "25/30" in text
     assert "Lvl 3" in text and "EXP" in text and "120/300" in text
 
 
@@ -199,3 +199,43 @@ def test_exp_bar_fills_proportionally_to_level_requirement():
 ])
 def test_ask_name_returns_trimmed_name_or_default(typed, expected):
     assert ui.ask_name(lambda _: typed, lambda _: None) == expected
+
+
+def test_render_status_uses_player_max_hp():
+    text = "\n".join(ui.render_status(Player("Max", 10, 1, 0, max_hp=20)))
+    assert "10/20" in text
+    assert "■■■■■□□□□□" in text
+
+
+def test_render_team_marks_downed_member_with_ko():
+    team = create_team()
+    team[0].take_damage(team[0].hp)
+    box = ui.render_team(team)
+    max_line = next(line for line in box if "Max (Mage)" in line)
+    assert " KO  Aff" in max_line
+    assert "KO" not in next(line for line in box if "Luca" in line)
+    assert len({len(line) for line in box}) == 1
+
+
+def test_render_team_scales_hp_bar_to_own_max_hp():
+    team = create_team()
+    team[2].take_damage(15)
+    line = next(l for l in ui.render_team(team) if "Diana" in l)
+    assert ui.render_bar(15, 30, 5) in line
+
+
+def visible(line):
+    return line.replace(ui.REVERSE, "").replace(ui.RESET, "")
+
+
+def test_stack_keeps_the_highlight_aligned_when_widening_a_selected_menu():
+    wide = ui.render_box(["w" * 60])
+    node = {"speaker": "Menu", "text": "", "choices": [{"text": "One"}, {"text": "Two"}]}
+    for selected in (0, 1):
+        stacked = ui.stack(wide, ui.render_node(node, selected))
+        assert {len(visible(line)) for line in stacked} == {len(wide[0])}
+        marked = [line for line in stacked if ui.REVERSE in line]
+        assert len(marked) == 1
+        inner = marked[0][3:-3]
+        assert inner.startswith(ui.REVERSE) and inner.endswith(ui.RESET)
+        assert len(visible(inner)) == len(wide[0]) - 6

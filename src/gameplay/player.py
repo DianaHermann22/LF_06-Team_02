@@ -1,20 +1,32 @@
 EXP_PER_LEVEL = 100
+BASE_MAX_HP = 20
+HP_PER_LEVEL = 5
 
 
 class Player:
-    def __init__(self, name, hp, lvl, exp):
+    def __init__(self, name, hp, lvl, exp, max_hp=None):
         self.name = name
         self.hp = hp
-        self.max_hp = hp
+        self.max_hp = (
+            max_hp if max_hp is not None else BASE_MAX_HP + HP_PER_LEVEL * (lvl - 1)
+        )
         self.lvl = lvl
         self.exp = exp
         self.inventory = {}
 
+    @property
+    def is_alive(self):
+        return self.hp > 0
+
     def take_damage(self, amount):
-        self.hp = max(0, self.hp - amount)
+        dealt = min(amount, self.hp)
+        self.hp -= dealt
+        return dealt
 
     def heal(self, amount):
-        self.hp = min(self.max_hp, self.hp + amount)
+        restored = max(0, min(amount, self.max_hp - self.hp))
+        self.hp += restored
+        return restored
 
     def add_item(self, item_id, amount=1):
         self.inventory[item_id] = self.inventory.get(item_id, 0) + amount
@@ -34,8 +46,14 @@ class Player:
         return EXP_PER_LEVEL * self.lvl
 
     def gain_exp(self, amount):
-        """Add EXP, levelling up (and keeping the surplus) as the bar fills."""
+        """Add EXP, levelling up (and keeping the surplus) as the bar fills.
+
+        Every level raises max HP by HP_PER_LEVEL and heals that much if alive.
+        """
         self.exp += amount
         while self.exp >= self.exp_to_next:
             self.exp -= self.exp_to_next
             self.lvl += 1
+            self.max_hp += HP_PER_LEVEL
+            if self.is_alive:
+                self.heal(HP_PER_LEVEL)

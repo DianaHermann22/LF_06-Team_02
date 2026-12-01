@@ -32,6 +32,17 @@ def key_mode(fd=None):
         termios.tcsetattr(fd, termios.TCSADRAIN, saved)
 
 
+def flush_input(fd=None):
+    """Drop keypresses still waiting in the terminal's input buffer."""
+    if termios is None:
+        return
+    fd = sys.stdin.fileno() if fd is None else fd
+    try:
+        termios.tcflush(fd, termios.TCIFLUSH)
+    except termios.error:
+        pass
+
+
 def _read_byte(fd, timeout=None):
     if timeout is not None and not select.select([fd], [], [], timeout)[0]:
         return None

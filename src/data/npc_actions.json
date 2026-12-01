@@ -1,0 +1,116 @@
+{
+  "Mage": {
+    "mishaps": {
+      "trip": 50,
+      "friendly_fire": 25
+    },
+    "actions": [
+      {
+        "name": "Fireball",
+        "type": "damage",
+        "amount": {
+          "min": 1,
+          "max": 5
+        },
+        "miss_chance": 15
+      },
+      {
+        "name": "Ice Shard",
+        "type": "damage",
+        "amount": {
+          "min": 3,
+          "max": 5
+        },
+        "miss_chance": 10
+      },
+      {
+        "name": "Lightning Bolt",
+        "type": "damage",
+        "amount": {
+          "min": 4,
+          "max": 9
+        },
+        "miss_chance": 40
+      }
+    ]
+  },
+  "Cleric": {
+    "periodic": [
+      {
+        "name": "Healing Light",
+        "type": "heal",
+        "amount": {
+          "min": 1,
+          "max": 1
+        },
+        "every": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Staff Strike",
+        "type": "damage",
+        "amount": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    ]
+  },
+  "Warrior": {
+    "actions": [
+      {
+        "name": "Slash",
+        "type": "damage",
+        "amount": {
+          "min": 5,
+          "max": 5
+        }
+      },
+      {
+        "name": "Shield Bash",
+        "type": "damage",
+        "amount": {
+          "min": 3,
+          "max": 6
+        }
+      },
+      {
+        "name": "Cleave",
+        "type": "damage",
+        "amount": {
+          "min": 6,
+          "max": 9
+        }
+      }
+    ]
+  },
+  "Thief": {
+    "actions": [
+      {
+        "name": "Dagger Stab",
+        "type": "damage",
+        "amount": {
+          "min": 2,
+          "max": 3
+        }
+      },
+      {
+        "name": "Quick Slice",
+        "type": "damage",
+        "amount": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      {
+        "name": "Throwing Dagger",
+        "type": "damage",
+        "amount": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    ]
+  }
+}

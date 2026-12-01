@@ -1,4 +1,5 @@
 import curses
+import random
 import time
 from dataclasses import dataclass
 
@@ -13,6 +14,8 @@ class Attack:
     speed: int = 1
     # Starting edge: "auto", "left", "right", "top", or "bottom"
     origin: str = "auto"
+    # Row (left/right attacks) or column (up/down attacks): "center" or "random"
+    lane: str = "center"
 
 
 DIRECTIONS = {
@@ -38,8 +41,10 @@ SHIELD_GLYPHS = {
 }
 
 
-def _attack_spawn_position(rows, cols, direction, origin):
+def _attack_spawn_position(rows, cols, direction, origin, lane="center", rng=random):
     """Return the starting cell for an attack."""
+    if lane not in ("center", "random"):
+        raise ValueError(f"Invalid attack lane: {lane!r}")
     if origin == "auto":
         if direction == "left":
             origin = "right"
@@ -50,14 +55,17 @@ def _attack_spawn_position(rows, cols, direction, origin):
         else:
             origin = "top"
 
+    row = rng.randrange(rows) if lane == "random" else rows // 2
+    col = rng.randrange(cols) if lane == "random" else cols // 2
+
     if origin == "left":
-        return rows // 2, 0
+        return row, 0
     if origin == "right":
-        return rows // 2, cols - 1
+        return row, cols - 1
     if origin == "top":
-        return 0, cols // 2
+        return 0, col
     if origin == "bottom":
-        return rows - 1, cols // 2
+        return rows - 1, col
 
     raise ValueError(f"Invalid attack origin: {origin!r}")
 
@@ -66,7 +74,7 @@ def _inside(row, col, rows, cols):
     return 0 <= row < rows and 0 <= col < cols
 
 
-def _draw(stdscr, rows, cols, player, attacks, shield, turn, hits):
+def _draw(stdscr, rows, cols, player, attacks, shield, turn, hits, allow_quit=True):
     stdscr.erase()
     height, width = stdscr.getmaxyx()
 
@@ -101,11 +109,12 @@ def _draw(stdscr, rows, cols, player, attacks, shield, turn, hits):
     stdscr.addstr(pr + 1, pc + 1, player_glyph[:max(1, cols)])
 
     stdscr.addstr(rows + 2, 0, f"Turn: {turn}  Hits: {hits}")
-    stdscr.addstr(rows + 3, 0, "Move with arrow keys. Press Q to finish.")
+    hint = "Move with arrow keys. Press Q to finish." if allow_quit else "Move with arrow keys."
+    stdscr.addstr(rows + 3, 0, hint)
     stdscr.refresh()
 
 
-def _play(stdscr, room, attack_pattern, shield=True, duration=30):
+def _play(stdscr, room, attack_pattern, shield=True, duration=30, allow_quit=True):
     rows, cols = room
     if rows < 3 or cols < 3:
         raise ValueError("Room dimensions must be at least 3 x 3.")
@@ -117,6 +126,8 @@ def _play(stdscr, room, attack_pattern, shield=True, duration=30):
             raise ValueError(f"Invalid direction: {pattern.direction!r}")
         if pattern.frequency < 1 or pattern.speed < 1:
             raise ValueError("Attack frequency and speed must be at least 1.")
+        if pattern.lane not in ("center", "random"):
+            raise ValueError(f"Invalid attack lane: {pattern.lane!r}")
 
     stdscr.keypad(True)
     stdscr.nodelay(True)
@@ -137,14 +148,14 @@ def _play(stdscr, room, attack_pattern, shield=True, duration=30):
             if _inside(nr, nc, rows, cols):
                 player[:] = [nr, nc]
             shield_facing = direction
-        elif key in (ord("q"), ord("Q")):
+        elif allow_quit and key in (ord("q"), ord("Q")):
             break
 
         # Spawn attacks according to each pattern's frequency.
         for pattern in attack_pattern:
             if turn % pattern.frequency == 0:
                 position = _attack_spawn_position(
-                    rows, cols, pattern.direction, pattern.origin
+                    rows, cols, pattern.direction, pattern.origin, pattern.lane
                 )
                 attacks.append({
                     "position": list(position),
@@ -192,7 +203,7 @@ def _play(stdscr, room, attack_pattern, shield=True, duration=30):
 
         attacks = remaining
         _draw(stdscr, rows, cols, player, attacks, shield_facing if shield else None,
-              turn, hits)
+              turn, hits, allow_quit)
         time.sleep(0.15)
 
     return hits
@@ -203,9 +214,12 @@ def play_attack_minigame(
     attack_pattern=None,
     shield=True,
     duration=30,
+    allow_quit=True,
 ):
     """
     Run the minigame and return the number of hits taken.
+
+    With allow_quit=False the player cannot end the minigame early.
 
     Example attack pattern:
         [
@@ -219,7 +233,7 @@ def play_attack_minigame(
         ]
 
     return curses.wrapper(
-        _play, room, attack_pattern, shield, duration
+        _play, room, attack_pattern, shield, duration, allow_quit
     )
 
 

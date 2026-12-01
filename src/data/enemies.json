@@ -1,37 +1,106 @@
 {
+  "cave_goblin": {
+    "name": "Cave Goblin",
+    "boss": false,
+    "hp": 30,
+    "exp": 40,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "damage": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      {
+        "name": "Bite",
+        "damage": {
+          "min": 3,
+          "max": 5
+        }
+      },
+      {
+        "name": "Cave Roar",
+        "aoe": true,
+        "damage": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    ]
+  },
   "potatork": {
     "name": "Potatork",
-    "description": "A stubborn, potato-shaped dungeon creature with an especially soft spot for sharp teeth.",
-    "type": "creature",
-    "health": 18,
-    "damage": 3,
-    "attack_pattern": [
+    "boss": false,
+    "hp": 18,
+    "exp": 25,
+    "attacks": [
       {
-        "direction": "left",
-        "frequency": 4,
-        "speed": 1,
-        "origin": "right"
+        "name": "Spud Slam",
+        "damage": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      {
+        "name": "Sharp Chomp",
+        "damage": {
+          "min": 3,
+          "max": 3
+        }
       }
     ]
   },
   "kobold": {
     "name": "Croc Kobold",
-    "description": "A crocodile-like kobold that can be adopted, but has a dangerous appetite.",
-    "type": "croc_kobold",
-    "health": 24,
-    "damage": 4,
-    "attack_pattern": [
+    "boss": false,
+    "hp": 24,
+    "exp": 35,
+    "attacks": [
       {
-        "direction": "left",
-        "frequency": 3,
-        "speed": 1,
-        "origin": "right"
+        "name": "Hungry Snap",
+        "damage": {
+          "min": 3,
+          "max": 5
+        }
       },
       {
-        "direction": "down",
-        "frequency": 6,
-        "speed": 2,
-        "origin": "bottom"
+        "name": "Tail Whip",
+        "aoe": true,
+        "damage": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    ]
+  },
+  "cave_tyrant": {
+    "name": "Cave Tyrant",
+    "boss": true,
+    "hp": 50,
+    "exp": 100,
+    "attacks": [
+      {
+        "name": "Crushing Blow",
+        "damage": {
+          "min": 4,
+          "max": 6
+        }
+      },
+      {
+        "name": "Boulder Toss",
+        "damage": {
+          "min": 3,
+          "max": 5
+        }
+      },
+      {
+        "name": "Tail Sweep",
+        "aoe": true,
+        "damage": {
+          "min": 2,
+          "max": 3
+        }
       }
     ]
   }

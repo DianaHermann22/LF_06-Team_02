@@ -11,6 +11,13 @@ pytest test_keys.py
 pytest test_ui.py
 ```
 
+Run the whole test suite from the repo root and start the game (needs a real terminal for arrow keys):
+
+```bash
+python -m pytest -q
+python -m src.main
+```
+
 
 
 ## Overview

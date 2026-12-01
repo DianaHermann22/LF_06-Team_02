@@ -112,6 +112,68 @@
       }
     }
   },
+  "party": {
+    "after_boss": {
+      "start": "relief",
+      "nodes": {
+        "relief": {
+          "speaker": "Luca",
+          "text": "It is over... the Tyrant is down. I can almost smell the fresh air above us.",
+          "choices": [
+            {"text": "Is everyone alright?", "next": "check"},
+            {"text": "That was too close.", "next": "close"}
+          ]
+        },
+        "check": {
+          "speaker": "Max",
+          "text": "I count all of us, plus one extra of me, which is probably the brew. So: excellent!",
+          "choices": [
+            {"text": "Ignore the brew.", "next": "diana"}
+          ]
+        },
+        "close": {
+          "speaker": "Furkan",
+          "text": "Too close is just close with better stories. I only lost a little pride. And a coin purse. Not mine.",
+          "choices": [
+            {"text": "Give it back.", "next": "diana"}
+          ]
+        },
+        "diana": {
+          "speaker": "Diana",
+          "text": "Yes.",
+          "choices": [
+            {"text": "Yes to what?", "next": "diana_thanks"}
+          ]
+        },
+        "diana_thanks": {
+          "speaker": "Diana",
+          "text": "To everything. Thank you.",
+          "choices": [
+            {"text": "Smile.", "next": "toast"}
+          ]
+        },
+        "toast": {
+          "speaker": "Max",
+          "text": "To our hero! May the next dungeon have fewer teeth and much better snacks.",
+          "choices": [
+            {"text": "Raise a glass.", "next": "furkan_exit"}
+          ]
+        },
+        "furkan_exit": {
+          "speaker": "Furkan",
+          "text": "The way up is open. Keep an eye on your pockets on the way out. Just in case.",
+          "choices": [
+            {"text": "Let's go home.", "next": "end"}
+          ]
+        },
+        "end": {
+          "speaker": "Luca",
+          "text": "Then let us go home. Together.",
+          "choices": []
+        }
+      }
+    }
+  },
   "random_dialogues": [
     {"speaker": "Max", "text": "Keep your eyes open. Something is moving ahead. Or is that the bottle?"},
     {"speaker": "Max", "text": "This spell is mostly confidence and one unfortunate drink."},

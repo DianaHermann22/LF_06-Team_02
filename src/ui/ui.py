@@ -44,10 +44,15 @@ def widen(box, width):
     if len(box[0]) >= width:
         return box
     border = "█" * width
-    return [
-        border if line == box[0] else line[:-3].ljust(width - 3) + line[-3:]
-        for line in box
-    ]
+    widened = []
+    for line in box:
+        if line == box[0]:
+            widened.append(border)
+            continue
+        plain = line.replace(REVERSE, "").replace(RESET, "")
+        wide = plain[:-3].ljust(width - 3) + plain[-3:]
+        widened.append(highlight(wide) if REVERSE in line else wide)
+    return widened
 
 
 def stack(*boxes):
@@ -60,29 +65,30 @@ def stack(*boxes):
     return lines
 
 
-def render_status(player, max_hp=100):
+def render_status(player):
     return render_box(
         [
             player.name,
             f"Lvl {player.lvl}",
-            f"HP  {render_bar(player.hp, max_hp)} {player.hp}/{max_hp}",
+            f"HP  {render_bar(player.hp, player.max_hp)} {player.hp}/{player.max_hp}",
             f"EXP {render_bar(player.exp, player.exp_to_next)} {player.exp}/{player.exp_to_next}",
         ]
     )
 
 
-def show_status(player, output_fn=print, **maximums):
-    for line in render_status(player, **maximums):
+def show_status(player, output_fn=print):
+    for line in render_status(player):
         output_fn(line)
 
 
-def render_team(team, max_hp=100, max_affection=100):
+def render_team(team, max_affection=100):
     name_width = max(len(f"{npc.name} ({npc.role})") for npc in team)
     lines = ["Team", ""]
     for npc in team:
         label = f"{npc.name} ({npc.role})".ljust(name_width)
+        hp_text = " KO" if npc.hp == 0 else f"{npc.hp:>3}"
         lines.append(
-            f"{label}  HP {render_bar(npc.hp, max_hp, 5)} {npc.hp:>3}"
+            f"{label}  HP {render_bar(npc.hp, npc.max_hp, 5)} {hp_text}"
             f"  Aff {render_bar(npc.affection, max_affection, 5)} {npc.affection:>3}"
         )
     return render_box(lines)

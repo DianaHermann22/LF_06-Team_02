@@ -53,3 +53,12 @@ def test_key_mode_restores_terminal_after_error(pty_fds):
         with keys.key_mode(slave):
             raise RuntimeError
     assert termios.tcgetattr(slave) == before
+
+
+def test_flush_input_discards_pending_bytes(pty_fds):
+    master, slave = pty_fds
+    with keys.key_mode(slave):
+        os.write(master, b"abc")
+        keys.flush_input(slave)
+        os.write(master, b"7")
+        assert keys.read_key(slave) == "7"
