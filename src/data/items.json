@@ -76,6 +76,33 @@
       "consume": true
     }
   },
+  "maxs_fire_brew": {
+    "name": "Max's Fire Brew",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "description": "A sticky red potion that smells like pepper.",
+    "effect": "This sticky, adhesive fluid ignites when exposed to air. But if you drink it, it may burn you instead.",
+    "use_effect": {
+      "type": "random_brew",
+      "chance": 0.5,
+      "damage": 5,
+      "heal": 0,
+      "consume": true
+    }
+  },
+  "lucas_wise_book": {
+    "name": "Luca's Wise Book",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "description": "A worn leather book filled with ancient wisdom.",
+    "effect": "Grants knowledge of the dungeon's secrets.",
+    "use_effect": {
+      "type": "flag",
+      "flag": "book_read",
+      "message": "you read the book and gain some knowledge.",
+      "consume": false
+    }
+  },
   "furkans_lockpick": {
     "name": "Furkan's Lockpick",
     "category": "tool",
@@ -86,6 +113,42 @@
       "type": "flag",
       "flag": "lockpick_ready",
       "message": "the lockpick is ready for a trapped chest.",
+      "consume": false
+    }
+  },
+  "bandage_roll": {
+    "name": "Bandage Roll",
+    "category": "consumable",
+    "rarity": "common",
+    "description": "A clean roll of linen, carefully wrapped to keep it dry.",
+    "effect": "Can be used to recover a small amount of health.",
+    "use_effect": {
+      "type": "heal",
+      "amount": 6,
+      "consume": true
+    }
+  },
+  "flash_powder": {
+    "name": "Flash Powder",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "description": "A tiny paper packet filled with glittering, irritating dust.",
+    "effect": "Can be thrown to block the next hit.",
+    "use_effect": {
+      "type": "ward",
+      "consume": true
+    }
+  },
+  "iron_key": {
+    "name": "Iron Key",
+    "category": "tool",
+    "rarity": "uncommon",
+    "description": "A heavy key recovered from a trapped supply crate.",
+    "effect": "May unlock a sealed door deeper in the dungeon.",
+    "use_effect": {
+      "type": "flag",
+      "flag": "iron_key_ready",
+      "message": "you prepare the key for a locked door.",
       "consume": false
     }
   }

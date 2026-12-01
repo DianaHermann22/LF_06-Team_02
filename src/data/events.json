@@ -144,5 +144,108 @@
         }
       }
     ]
+  },
+  "collapsed_tunnel": {
+    "title": "The Collapsed Tunnel",
+    "description": "A tremor shakes the dungeon, and stones begin to fall from the ceiling.",
+    "choices": [
+      {
+        "text": "Sprint through the falling debris",
+        "outcome": "Race through the collapsing tunnel.",
+        "effect": {
+          "type": "chance_damage",
+          "amount": 5,
+          "avoid_chance": 0.6,
+          "success": "You dart through the tunnel without a scratch.",
+          "failure": "A falling stone catches your shoulder."
+        }
+      },
+      {
+        "text": "Find a sturdy alcove and wait",
+        "outcome": "Take cover until the tremor passes.",
+        "effect": {
+          "type": "damage",
+          "amount": 1,
+          "exp": 10,
+          "message": "A few pebbles hit you, but you stay safe and gain 10 EXP."
+        }
+      }
+    ]
+  },
+  "forgotten_satchel": {
+    "title": "A Forgotten Satchel",
+    "description": "A dusty satchel lies beside an old campfire. Something inside it rattles.",
+    "choices": [
+      {
+        "text": "Search the satchel",
+        "outcome": "Gather anything useful left behind.",
+        "effect": {
+          "type": "loot",
+          "count": 2
+        }
+      },
+      {
+        "text": "Leave it undisturbed",
+        "outcome": "Continue down the passage.",
+        "effect": {
+          "type": "continue",
+          "message": "You leave the satchel and continue onward."
+        }
+      }
+    ]
+  },
+  "sealed_supply_crate": {
+    "title": "A Sealed Supply Crate",
+    "description": "An old supply crate is wedged into the wall. Its rusty lock is attached to a simple trap.",
+    "choices": [
+      {
+        "text": "Carefully disarm the lock",
+        "outcome": "Use your tools to open the crate safely.",
+        "effect": {
+          "type": "disarm",
+          "tools": ["trapmaker_wire_ready", "lockpick_ready"],
+          "success_chance": 0.6,
+          "damage": 3,
+          "reward": "iron_key",
+          "success": "You disarm the trap and find an Iron Key.",
+          "failure": "The mechanism snaps shut and injures your hand."
+        }
+      },
+      {
+        "text": "Leave the crate alone",
+        "outcome": "Avoid the suspicious lock.",
+        "effect": {
+          "type": "continue",
+          "message": "You leave the crate untouched and continue onward."
+        }
+      }
+    ]
+  },
+  "restless_spirit": {
+    "title": "The Restless Spirit",
+    "description": "A pale spirit rises from the floor and blocks the passage, whispering for help.",
+    "choices": [
+      {
+        "text": "Stand your ground",
+        "outcome": "Face the spirit until it calms.",
+        "effect": {
+          "type": "damage",
+          "amount": 3,
+          "exp": 25,
+          "message": "The spirit's chill wounds you, but your courage earns 25 EXP."
+        }
+      },
+      {
+        "text": "Slip past while it is distracted",
+        "outcome": "Try to escape the spirit.",
+        "effect": {
+          "type": "chance_damage",
+          "amount": 2,
+          "avoid_chance": 0.7,
+          "success": "You slip past the spirit unharmed.",
+          "failure": "The spirit's icy touch catches you as you pass."
+        }
+      }
+    ]
   }
 }
