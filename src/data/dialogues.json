@@ -14,6 +14,11 @@
         "brew": {
           "speaker": "Max",
           "text": "Excellent. Now, would anyone like my experimental purple brew? It has at least three ingredients.",
+          "effect": {
+            "type": "give_item",
+            "item": "maxs_dizzying_brew",
+            "message": "You add Max's Dizzying Brew to your inventory."
+          },
           "choices": []
         },
         "plan": {
@@ -40,16 +45,16 @@
       "nodes": {
         "offer": {
           "speaker": "Luca",
-          "text": "I am still learning, but I can try my healing prayer.",
+          "text": "I am still learning, but I can try my healing prayer on a teammate.",
           "choices": [
-            {"text": "Ask Luca to heal you.", "next": "heal"},
+            {"text": "Ask Luca to heal a teammate.", "next": "heal"},
             {"text": "Say you can manage.", "next": "manage"}
           ]
         },
         "heal": {
           "speaker": "Luca",
           "text": "Saints guide my hands...",
-          "effect": {"type": "heal", "amount": 1},
+          "effect": {"type": "heal_random_teammate", "amount": 1},
           "choices": []
         },
         "manage": {
@@ -100,13 +105,12 @@
         "shortcut": {
           "speaker": "Furkan",
           "text": "This way. Try to keep an eye on your pockets.",
-          "effect": {"type": "steal", "chance": 0.25},
+          "effect": {"type": "steal_item", "chance": 0.33},
           "choices": []
         },
         "safe": {
           "speaker": "Furkan",
           "text": "Fine. I promise I was not about to take anything anyway.",
-          "effect": {"type": "steal", "chance": 0.25},
           "choices": []
         }
       }
@@ -147,7 +151,7 @@
         },
         "diana_thanks": {
           "speaker": "Diana",
-          "text": "To everything. Thank you.",
+          "text": "No.",
           "choices": [
             {"text": "Smile.", "next": "toast"}
           ]
@@ -177,11 +181,20 @@
   "random_dialogues": [
     {"speaker": "Max", "text": "Keep your eyes open. Something is moving ahead. Or is that the bottle?"},
     {"speaker": "Max", "text": "This spell is mostly confidence and one unfortunate drink."},
+    {"speaker": "Max", "text": "Hic!"},
+    {"speaker": "Max", "text": "I am not sure if this is a dungeon or a very large wine cellar."},
+    {"speaker": "Max", "text": "I have been practicing my magic. Mostly on myself. It is going well."},
+    {"speaker": "Luca", "text": "I will do my best to keep everyone safe."},
+    {"speaker": "Luca", "text": "I am still learning, but I can try my healing prayer."},
+    {"speaker": "Luca", "text": "I will keep the prayer ready if things get worse."},
     {"speaker": "Luca", "text": "Stay close. I am an apprentice, but I can heal 1 HP."},
     {"speaker": "Luca", "text": "My prayer is small, but it is sincere."},
     {"speaker": "Diana", "text": "Yes."},
     {"speaker": "Diana", "text": "No."},
+    {"speaker": "Furkan", "text": "I know a shortcut. It may cost a little, and I am not talking about gold."},
+    {"speaker": "Furkan", "text": "This way. Try to keep an eye on your pockets."},
     {"speaker": "Furkan", "text": "I found a shortcut. Probably. It looked safer a minute ago."},
-    {"speaker": "Furkan", "text": "Everything is exactly where you left it. Probably."}
+    {"speaker": "Furkan", "text": "Everything is exactly where you left it. Probably."},
+    {"speaker": "Furkan", "text": "Fine. I promise I was not about to take anything anyway."}
   ]
 }

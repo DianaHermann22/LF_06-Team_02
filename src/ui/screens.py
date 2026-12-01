@@ -235,8 +235,11 @@ def show_ending(ending, input_fn=input, output_fn=print):
     show_text_screen(ending, input_fn, output_fn)
 
 
-def talk_to_team(team, player, input_fn=input, output_fn=print, key_fn=None):
+def talk_to_team(
+    team, player, input_fn=input, output_fn=print, key_fn=None, rng=None, items=None
+):
     names = [npc.name for npc in team]
+    dialogues = dialogue_manager.load_dialogues()
     while True:
         choice = ui.show_menu(
             "Talk to",
@@ -249,9 +252,32 @@ def talk_to_team(team, player, input_fn=input, output_fn=print, key_fn=None):
         if choice == "Back":
             return None
         npc_id = choice.lower()
-        if dialogue_manager.load_dialogues().get(npc_id, {}).get("first_meeting"):
-            ui.run_dialogue(npc_id, "first_meeting", player, input_fn, output_fn, key_fn)
-        else:
+        selected = dialogue_manager.get_random_dialogue(npc_id, rng, dialogues)
+        if selected is None:
             ui.clear_screen(output_fn)
             draw(ui.render_box([f"{choice} has nothing to say yet."]), output_fn)
             ui.wait_for_enter(input_fn, output_fn)
+            continue
+
+        dialogue_type, selected_dialogue = selected
+        if dialogue_type == "conversation":
+            ui.run_dialogue(
+                npc_id,
+                selected_dialogue,
+                player,
+                input_fn,
+                output_fn,
+                key_fn,
+                team=team,
+                rng=rng,
+                items=items,
+            )
+            continue
+
+        node = {
+            **selected_dialogue,
+            "choices": [],
+        }
+        ui.clear_screen(output_fn)
+        draw(ui.stack(ui.render_status(player), ui.render_node(node)), output_fn)
+        ui.wait_for_enter(input_fn, output_fn)

@@ -131,11 +131,15 @@ def test_talk_to_team_npc_without_dialogue_shows_placeholder():
 
 
 def test_talk_to_team_runs_dialogue_for_npc_with_one():
+    class FirstChoice:
+        def choice(self, options):
+            return options[0]
+
     out = []
     answers = iter(["1", "2", "", "2"])
     screens.talk_to_team(
         [NPC("Max", "Mage", 20, 20)], Player("Hero", 10, 1, 0),
-        lambda _: next(answers), out.append,
+        lambda _: next(answers), out.append, rng=FirstChoice(),
     )
     assert any("Too bad." in line for line in out)
 

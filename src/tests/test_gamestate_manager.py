@@ -124,6 +124,31 @@ def test_talk_state_returns_to_hub_on_back():
     assert manager.state is GameState.HUB
 
 
+def test_talk_state_uses_game_rng_for_random_team_dialogue(monkeypatch):
+    dialogues = {
+        "max": {},
+        "random_dialogues": [
+            {"speaker": "Max", "text": "A random team line."}
+        ],
+    }
+    monkeypatch.setattr(dialogue_manager, "load_dialogues", lambda: dialogues)
+
+    class LastChoice:
+        def choice(self, options):
+            return options[-1]
+
+    manager, out = make(
+        [level(1)],
+        [keys.ENTER, keys.DOWN, keys.ENTER],
+    )
+    manager.rng = LastChoice()
+    manager.state = GameState.TALK
+    manager.step()
+
+    assert manager.state is GameState.HUB
+    assert any("A random team line." in line for line in out)
+
+
 @pytest.mark.parametrize(
     "level_type, expected",
     [

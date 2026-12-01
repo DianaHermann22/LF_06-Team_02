@@ -253,6 +253,9 @@ def run_dialogue(
     input_fn=input,
     output_fn=print,
     key_fn=None,
+    team=None,
+    rng=None,
+    items=None,
 ):
     """Like dialogue_manager.run_dialogue, but drawn with the boxed UI."""
     above = render_status(player) if player is not None else None
@@ -271,5 +274,9 @@ def run_dialogue(
         output_fn,
         show_fn,
         make_asker(draw, key_fn),
+        player=player,
+        team=team,
+        rng=rng,
+        items=items,
     )
     wait_for_enter(input_fn, output_fn)

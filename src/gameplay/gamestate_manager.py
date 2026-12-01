@@ -143,7 +143,12 @@ class GameStateManager:
 
     def _talk(self):
         screens.talk_to_team(
-            self.team, self.player, key_fn=self.key_fn, **self._io()
+            self.team,
+            self.player,
+            key_fn=self.key_fn,
+            rng=self.rng,
+            items=self.items,
+            **self._io(),
         )
         self.state = GameState.HUB
 
@@ -222,6 +227,9 @@ class GameStateManager:
             dialogue["conversation"],
             self.player,
             key_fn=self.key_fn,
+            team=self.team,
+            rng=self.rng,
+            items=self.items,
             **self._io(),
         )
         self._advance()

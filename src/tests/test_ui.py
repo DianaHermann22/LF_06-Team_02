@@ -1,11 +1,14 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from src.gameplay import dialogue_manager
+from src.gameplay.items import load_items
 from src.gameplay.npc import NPC, create_team
 from src.gameplay.player import Player
-from src.ui import keys, ui
+from src.ui import keys, screens, ui
 from test_dialogue_manager import TEST_DIALOGUES
-import json
 
 
 @pytest.fixture(autouse=True)
@@ -73,10 +76,143 @@ def test_render_team_shows_every_member_in_equal_width_box():
 def test_run_dialogue_clears_screen_before_each_node(monkeypatch):
     monkeypatch.setattr(ui, "supports_ansi", lambda: True)
     out = []
-    answers = iter(["1", ""])
+    answers = iter(["2", ""])
     ui.run_dialogue("max", "first_meeting", None, lambda _: next(answers), out.append)
     assert out.count(ui.CLEAR) == 2
     assert out[0] == ui.CLEAR
+
+
+def test_real_character_dialogue_effects_update_player_and_team(monkeypatch):
+    class ScriptedRng:
+        def choice(self, options):
+            return options[-1]
+
+        def random(self):
+            return 0.1
+
+    monkeypatch.setattr(
+        dialogue_manager,
+        "DIALOGUES_FILE",
+        Path(__file__).parent.parent / "data" / "dialogues.json",
+    )
+    items = load_items()
+    rng = ScriptedRng()
+    output = []
+
+    hero = Player("Hero", 20, 1, 0)
+    answers = iter(["1", ""])
+    ui.run_dialogue(
+        "max", "first_meeting", hero, lambda _: next(answers), output.append,
+        team=[], rng=rng, items=items,
+    )
+    assert hero.inventory == {"maxs_dizzying_brew": 1}
+    assert any("You add Max's Dizzying Brew" in line for line in output)
+
+    max_npc = NPC("Max", "Mage", 10, 50)
+    max_npc.take_damage(2)
+    diana = NPC("Diana", "Warrior", 10, 50)
+    furkan = NPC("Furkan", "Thief", 10, 50)
+    furkan.take_damage(3)
+    team = [max_npc, diana, furkan]
+    answers = iter(["1", ""])
+    ui.run_dialogue(
+        "luca", "apprentice_help", hero, lambda _: next(answers), output.append,
+        team=team, rng=rng, items=items,
+    )
+    assert furkan.hp == 8
+    assert max_npc.hp == 8
+    assert diana.hp == 10
+    assert any("Luca heals Furkan for 1 HP." in line for line in output)
+
+    hero.add_item("healing_potion")
+    hero.add_item("bandage_roll", 2)
+    answers = iter(["1", ""])
+    ui.run_dialogue(
+        "furkan", "uncertain_deal", hero, lambda _: next(answers), output.append,
+        team=team, rng=rng, items=items,
+    )
+    assert hero.inventory == {
+        "maxs_dizzying_brew": 1,
+        "healing_potion": 1,
+        "bandage_roll": 1,
+    }
+    assert any("Furkan steals Bandage Roll" in line for line in output)
+
+    inventory_before_safe_choice = dict(hero.inventory)
+    answers = iter(["2", ""])
+    ui.run_dialogue(
+        "furkan", "uncertain_deal", hero, lambda _: next(answers), output.append,
+        team=team, rng=rng, items=items,
+    )
+    assert hero.inventory == inventory_before_safe_choice
+
+
+@pytest.mark.parametrize(
+    "name, conversation_label, text",
+    [
+        ("Max", "first_meeting", "We have to hurry."),
+        ("Luca", "apprentice_help", "I can help."),
+        ("Diana", "short_answers", "Ready."),
+        ("Furkan", "uncertain_deal", "A shortcut."),
+    ],
+)
+def test_talk_to_team_offers_each_members_specific_dialogue(
+    monkeypatch, name, conversation_label, text
+):
+    dialogues = {
+        "max": {"first_meeting": {"start": "line", "nodes": {
+            "line": {"speaker": "Max", "text": text, "choices": []},
+        }}},
+        "luca": {"apprentice_help": {"start": "line", "nodes": {
+            "line": {"speaker": "Luca", "text": text, "choices": []},
+        }}},
+        "diana": {"short_answers": {"start": "line", "nodes": {
+            "line": {"speaker": "Diana", "text": text, "choices": []},
+        }}},
+        "furkan": {"uncertain_deal": {"start": "line", "nodes": {
+            "line": {"speaker": "Furkan", "text": text, "choices": []},
+        }}},
+    }
+    monkeypatch.setattr(dialogue_manager, "load_dialogues", lambda: dialogues)
+    answers = iter(["1", "", "2"])
+    out = []
+    screens.talk_to_team(
+        [NPC(name, "Role", 10, 50)],
+        Player("Hero", 20, 1, 0),
+        input_fn=lambda _: next(answers),
+        output_fn=out.append,
+    )
+    assert any(text in line for line in out)
+    label = conversation_label.replace("_", " ").title()
+    assert not any(f"1. {label}" in line for line in out)
+
+
+def test_talk_to_team_plays_a_random_line_for_the_selected_member(monkeypatch):
+    dialogues = {
+        "max": {"first_meeting": TEST_DIALOGUES["max"]["first_meeting"]},
+        "random_dialogues": [
+            {"speaker": "Max", "text": "First random line."},
+            {"speaker": "Max", "text": "Second random line."},
+            {"speaker": "Luca", "text": "Luca's line."},
+        ],
+    }
+    monkeypatch.setattr(dialogue_manager, "load_dialogues", lambda: dialogues)
+
+    class LastChoice:
+        def choice(self, options):
+            return options[-1]
+
+    answers = iter(["1", "", "2"])
+    out = []
+    screens.talk_to_team(
+        [NPC("Max", "Mage", 10, 50)],
+        Player("Hero", 20, 1, 0),
+        input_fn=lambda _: next(answers),
+        output_fn=out.append,
+        rng=LastChoice(),
+    )
+    assert any("Second random line." in line for line in out)
+    assert not any("Luca's line." in line for line in out)
 
 
 def test_clear_screen_falls_back_to_blank_lines_without_a_terminal(monkeypatch):
