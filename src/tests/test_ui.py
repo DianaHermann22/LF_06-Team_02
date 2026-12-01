@@ -188,3 +188,14 @@ def test_exp_bar_fills_proportionally_to_level_requirement():
     high = "\n".join(ui.render_status(Player("A", 10, 3, 50)))
     assert "■■■■■□□□□□ 50/100" in low
     assert "■■□□□□□□□□ 50/300" in high
+
+
+@pytest.mark.parametrize("typed, expected", [
+    ("Furkan", "Furkan"),
+    ("  Anna  ", "Anna"),
+    ("", "Hero"),
+    ("   ", "Hero"),
+    ("x" * 50, "x" * ui.MAX_NAME_LENGTH),
+])
+def test_ask_name_returns_trimmed_name_or_default(typed, expected):
+    assert ui.ask_name(lambda _: typed, lambda _: None) == expected

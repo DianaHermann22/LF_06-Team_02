@@ -8,7 +8,7 @@ def main():
         print("Arrow keys need a real terminal (in PyCharm: enable 'Emulate terminal")
         print("in output console' in the run configuration). Type numbers instead.")
         input("[Press Enter to continue]")
-    player = Player("Hero", 20, 1, 0)
+    player = Player(ui.ask_name(), 20, 1, 0)
     team = create_team()
     while True:
         action = ui.show_menu(
