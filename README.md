@@ -1,14 +1,14 @@
 # LF_06-Team_02 - Terminal RPG
 
 ```bash
-python .\src\test_dodge_mini_game.py
+python -m src.main
 ```
 
+The terminal RPG features randomized encounters and character dialogue, collectible
+items, an inventory, and endings based on who escapes the dungeon.
+
 ```bash
-cd ./src/tests
-pytest test_dialogue_manager.py
-pytest test_keys.py
-pytest test_ui.py
+python -m pytest src/tests
 ```
 
 
