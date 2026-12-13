@@ -1,5 +1,6 @@
 ## Data Files & Shapes
 
+
 * `levels.json` — Ordered list of levels with `number`, `region`, `type` (single string or 100% weight map), optional `enemies`, and optional post-level `dialogue`
 
 * `enemies.json` — ID-keyed enemies with `name`, `boss`, `hp`, `exp`, and `attacks` (`min`/`max` `damage` and optional `aoe`)
