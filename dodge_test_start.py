@@ -4,8 +4,8 @@ player_hp = 100
 hits = play_attack_minigame(
     room=(15, 30),
     attack_pattern=[
-        Attack("left", frequency=3, speed=1),
-        Attack("down", frequency=5, speed=2),
+        Attack("left", frequency=3, speed=1, lane="random"),
+        Attack("down", frequency=5, speed=2, lane="random"),
     ],
     shield=False, # player_has_shield,
     duration=30,

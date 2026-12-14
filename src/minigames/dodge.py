@@ -241,8 +241,8 @@ if __name__ == "__main__":
     hits = play_attack_minigame(
         room=(5, 14),
         attack_pattern=[
-            Attack(direction="left", frequency=3, speed=1),
-            Attack(direction="down", frequency=7, speed=2),
+            Attack(direction="left", frequency=3, speed=1, lane="random"),
+            Attack(direction="down", frequency=7, speed=2, lane="random"),
         ],
         shield=True,
         duration=30,
