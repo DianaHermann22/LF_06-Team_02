@@ -6,15 +6,10 @@ from dataclasses import dataclass
 
 @dataclass
 class Attack:
-    # Direction the attack travels: "left", "right", "up", or "down"
     direction: str
-    # Turns between attacks
     frequency: int
-    # Cells an attack travels per turn
     speed: int = 1
-    # Starting edge: "auto", "left", "right", "top", or "bottom"
     origin: str = "auto"
-    # Row (left/right attacks) or column (up/down attacks): "center" or "random"
     lane: str = "center"
 
 
@@ -32,7 +27,7 @@ ARROW_KEYS = {
     curses.KEY_DOWN: "down",
 }
 
-# Shield glyphs facing left, right, up, and down.
+
 SHIELD_GLYPHS = {
     "left": "﹝",
     "right": "﹞",
@@ -41,8 +36,8 @@ SHIELD_GLYPHS = {
 }
 
 
-def _attack_spawn_position(rows, cols, direction, origin, lane="center", rng=random):
-    """Return the starting cell for an attack."""
+def _attack_spawn_position(rows, cols, direction, origin, lane="random", rng=random):
+
     if lane not in ("center", "random"):
         raise ValueError(f"Invalid attack lane: {lane!r}")
     if origin == "auto":
@@ -78,7 +73,7 @@ def _draw(stdscr, rows, cols, player, attacks, shield, turn, hits, allow_quit=Tr
     stdscr.erase()
     height, width = stdscr.getmaxyx()
 
-    # Leave room for the border and status text.
+    # Leaves room for the border and status text.
     if height < rows + 4 or width < cols + 2:
         stdscr.addstr(0, 0, f"Resize terminal to at least {cols + 2} x {rows + 4}.")
         stdscr.refresh()
@@ -163,7 +158,7 @@ def _play(stdscr, room, attack_pattern, shield=True, duration=30, allow_quit=Tru
                     "speed": pattern.speed,
                 })
 
-        # Move each attack. An attack is blocked only if it reaches the player
+        # Move each attak. An attack is blocked only if it reaches the player
         # while moving toward the side the shield faces.
         remaining = []
         for attack in attacks:
@@ -216,17 +211,7 @@ def play_attack_minigame(
     duration=30,
     allow_quit=True,
 ):
-    """
-    Run the minigame and return the number of hits taken.
 
-    With allow_quit=False the player cannot end the minigame early.
-
-    Example attack pattern:
-        [
-            Attack(direction="left", frequency=3, speed=1),
-            Attack(direction="down", frequency=6, speed=2),
-        ]
-    """
     if attack_pattern is None:
         attack_pattern = [
             Attack(direction="left", frequency=3, speed=1),
@@ -241,8 +226,8 @@ if __name__ == "__main__":
     hits = play_attack_minigame(
         room=(5, 14),
         attack_pattern=[
-            Attack(direction="left", frequency=3, speed=1),
-            Attack(direction="down", frequency=7, speed=2),
+            Attack(direction="left", frequency=3, speed=1, lane="random"),
+            Attack(direction="down", frequency=7, speed=2, lane="random"),
         ],
         shield=True,
         duration=30,
