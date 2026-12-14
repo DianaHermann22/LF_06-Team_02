@@ -1,5 +1,8 @@
 # LF_06-Team_02 - Terminal RPG
 
+# THIS IS A PROTOTYPE DEMO
+
+
 ```bash
 python .\src\test_dodge_mini_game.py
 ```
