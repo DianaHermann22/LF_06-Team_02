@@ -36,7 +36,7 @@ SHIELD_GLYPHS = {
 }
 
 
-def _attack_spawn_position(rows, cols, direction, origin, lane="center", rng=random):
+def _attack_spawn_position(rows, cols, direction, origin, lane="random", rng=random):
 
     if lane not in ("center", "random"):
         raise ValueError(f"Invalid attack lane: {lane!r}")
